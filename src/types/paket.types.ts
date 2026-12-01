@@ -5,6 +5,7 @@ export interface Paket{
     eventActivePeriod:number;
     galeryActivePeriod:number;
     maxGreetings:number;
+    maxFrame:number;
     price:number;
     isCanPhotoAndVoice:boolean;
     isUrlSlug:boolean;

@@ -94,6 +94,10 @@ export default function PackagesPage() {
                   <span className="flex justify-center mt-0.5 text-text-main/75 font-serif text-base leading-none">{pkg.isUrlSlug?
                     <CircleCheck size={20}/>:'-'}</span>
                 </div>
+                <div className="text-xs w-fit">
+                    <span className="block text-text-muted">Jumlah frame kolase</span>
+                    <span className="flex justify-center mt-0.5 text-text-main/75 font-serif text-base leading-none">{pkg.maxFrame}</span>
+                  </div>
               </div>
 
               <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col lg:items-end justify-between gap-4">
