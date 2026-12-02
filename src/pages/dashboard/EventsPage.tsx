@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Link2, Eye, Edit, PartyPopper, Search, X, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
+import { Calendar, MapPin, Link2, Eye, Edit, PartyPopper, Search, X, ArrowUp, ArrowDown, ArrowUpDown, ImagePlus, Images } from 'lucide-react';
 import DashboardLayout from '../../components/templates/DashboardLayout';
 import { useEffect, useState } from 'react';
 import type { EventResponse, EventStatus } from '@/types/event.types';
@@ -18,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import EditEventModal from '@/components/organisms/EditEventModal';
+import AddFrameModal from '@/components/organisms/AddFrameModal';
 
 const PAGE_SIZE = 5;
 
@@ -60,6 +61,8 @@ export default function EventsPage() {
   const [sortBy, setSortBy] = useState<SortBy>('createdAt');
   const [direction, setDirection] = useState<Direction>('DESC');
 
+  const [addFrameEvent, setAddFrameEvent] = useState<EventResponse | null>(null);
+
   // Debounce input pencarian + reset ke halaman 1
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -90,6 +93,7 @@ export default function EventsPage() {
         setEvents(res.data ?? []);
         setTotalPages(res.totalPages);
         setTotalElements(res.totalElement);
+        console.log(res.data);
       } catch (error: unknown) {
         if (ignore) return;
         const err = error as ApiErrorResponse;
@@ -108,6 +112,14 @@ export default function EventsPage() {
   }, [page, searchText, filterStatus, sortBy, direction, refreshKey]);
 
   const hasFilter = searchText !== '' || filterStatus !== '';
+
+  const handleFrameAction = (event: EventResponse) => {
+    if (event.numberOfFrames < 1) {
+      setAddFrameEvent(event);
+    } else {
+      // TODO: buka modal edit frame (lihat catatan di bawah)
+    }
+  };
 
   const handleStatusChange = (value: EventStatus | '') => {
     setFilterStatus(value);
@@ -138,15 +150,17 @@ export default function EventsPage() {
   };
 
   const handleEditEvent = (eventId: string) => {
-    console.log('Edit event:', eventId);
     setEditEventId(eventId);
     // TODO: buka modal/page edit event
   };
 
-  const handleViewGallery = (slug: string) => {
-    console.log('View gallery:', slug);
+  const handleViewGallery = (slug: string, numberOfFrame:number) => {
+    if(numberOfFrame<1){
+      errorAlertWithTitle("Tambahkan frame kolase terlebih dahulu","Galeri akan aktif setelah frame kolase anda isi. Klik Tambah Frame untuk melengkapinya");
+      return;
+    }
     if(!slug){
-      errorAlertWithTitle("Lengkapi data event terlebih dahulu","Galeri akan aktif setelah detail event Anda isi. Klik Edit Detail untuk melengkapinya.");
+      errorAlertWithTitle("Lengkapi data event terlebih dahulu","Galeri akan aktif setelah detail event anda isi. Klik Edit Detail untuk melengkapinya.");
       return;
     }
   };
@@ -359,7 +373,7 @@ export default function EventsPage() {
 
               <div className="flex gap-2 pt-4 border-t border-canvas-border">
                 <button
-                  onClick={() => handleViewGallery(event.slug)}
+                  onClick={() => handleViewGallery(event.slug,event.numberOfFrames)}
                   className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary-hover transition-colors text-sm font-medium"
                 >
                   <Eye className="w-4 h-4" />
@@ -371,6 +385,22 @@ export default function EventsPage() {
                 >
                   <Edit className="w-4 h-4" />
                   Edit Detail
+                </button>
+                <button
+                  onClick={() => handleFrameAction(event)}
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white border border-canvas-border text-text-main hover:bg-canvas-placeholder transition-colors text-sm font-medium"
+                >
+                  {event.numberOfFrames < 1 ? (
+                    <>
+                      <ImagePlus className="w-4 h-4" />
+                      Tambah Frame
+                    </>
+                  ) : (
+                    <>
+                      <Images className="w-4 h-4" />
+                      Edit Frame
+                    </>
+                  )}
                 </button>
               </div>
             </div>
@@ -415,6 +445,13 @@ export default function EventsPage() {
         isOpen={editEventId !== null}
         eventId={editEventId}
         onClose={() => setEditEventId(null)}
+        onSuccess={() => setRefreshKey((prev) => !prev)}
+      />
+
+      <AddFrameModal
+        isOpen={addFrameEvent !== null}
+        event={addFrameEvent}
+        onClose={() => setAddFrameEvent(null)}
         onSuccess={() => setRefreshKey((prev) => !prev)}
       />
     </DashboardLayout>

@@ -32,6 +32,7 @@ export interface EventResponse{
     eventName:string;
     slug:string;
     numberOfGreetings:number;
+    numberOfFrames:number;
     eventDate:string;
     eventStartTime:string;
     eventEndTime:string;
@@ -46,6 +47,7 @@ interface PaketInfo{
     id:string;
     name:string;
     maxGreetings:number;
+    maxFrames:number;
 }
 
 export interface EventUpdateRequest {
