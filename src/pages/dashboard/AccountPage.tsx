@@ -15,6 +15,7 @@ import { useLoadingStore } from '../../stores/useLoadingStore';
 import { editAccountProfil, getMyAccount, changePassword } from '../../services/account.service';
 import type { EditAccountRequest, ChangePasswordRequest } from '../../types/account.types';
 import { emailPattern, passwordPattern, usernamePattern } from '../../utils/helper/pattern';
+import { frameCache } from '@/services/frame/frame.cache';
 
 export default function AccountPage() {
   const navigate = useNavigate();
@@ -111,6 +112,7 @@ export default function AccountPage() {
     try {
       await logout();
       reset();
+      frameCache.clear();
       navigate('/login',{replace:true});
     } catch (error: unknown) {
       const err = error as ApiErrorResponse;

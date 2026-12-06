@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Link2, Eye, Edit, PartyPopper, Search, X, ArrowUp, ArrowDown, ArrowUpDown, ImagePlus, Images } from 'lucide-react';
+import { Calendar, MapPin, Link2, Eye, Edit, PartyPopper, Search, X, ArrowUp, ArrowDown, ArrowUpDown, ImagePlus, Images, Share2 } from 'lucide-react';
 import DashboardLayout from '../../components/templates/DashboardLayout';
 import { useEffect, useState } from 'react';
 import type { EventResponse, EventStatus } from '@/types/event.types';
@@ -19,6 +19,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import EditEventModal from '@/components/organisms/EditEventModal';
 import AddFrameModal from '@/components/organisms/AddFrameModal';
+import EditFrameModal from '@/components/organisms/EditFrameModal';
+import ShareEventModal from '@/components/organisms/ShareEventModal';
 
 const PAGE_SIZE = 5;
 
@@ -62,6 +64,9 @@ export default function EventsPage() {
   const [direction, setDirection] = useState<Direction>('DESC');
 
   const [addFrameEvent, setAddFrameEvent] = useState<EventResponse | null>(null);
+  const [editFrameEvent, setEditFrameEvent] = useState<EventResponse | null>(null);
+  const [shareEvent, setShareEvent] = useState<EventResponse | null>(null);
+  const canShare = (event: EventResponse) => !!event.slug && event.numberOfFrames > 0;
 
   // Debounce input pencarian + reset ke halaman 1
   useEffect(() => {
@@ -93,7 +98,6 @@ export default function EventsPage() {
         setEvents(res.data ?? []);
         setTotalPages(res.totalPages);
         setTotalElements(res.totalElement);
-        console.log(res.data);
       } catch (error: unknown) {
         if (ignore) return;
         const err = error as ApiErrorResponse;
@@ -117,7 +121,7 @@ export default function EventsPage() {
     if (event.numberOfFrames < 1) {
       setAddFrameEvent(event);
     } else {
-      // TODO: buka modal edit frame (lihat catatan di bawah)
+      setEditFrameEvent(event);
     }
   };
 
@@ -151,7 +155,6 @@ export default function EventsPage() {
 
   const handleEditEvent = (eventId: string) => {
     setEditEventId(eventId);
-    // TODO: buka modal/page edit event
   };
 
   const handleViewGallery = (slug: string, numberOfFrame:number) => {
@@ -163,6 +166,24 @@ export default function EventsPage() {
       errorAlertWithTitle("Lengkapi data event terlebih dahulu","Galeri akan aktif setelah detail event anda isi. Klik Edit Detail untuk melengkapinya.");
       return;
     }
+  };
+
+  const handleShare = (event: EventResponse) => {
+    if (!event.slug) {
+      errorAlertWithTitle(
+        'Lengkapi data event terlebih dahulu',
+        'Fitur bagikan aktif setelah detail event Anda isi. Klik Edit Detail untuk melengkapinya.',
+      );
+      return;
+    }
+    if (event.numberOfFrames < 1) {
+      errorAlertWithTitle(
+        'Tambahkan frame kolase terlebih dahulu',
+        'Fitur bagikan aktif setelah frame kolase Anda isi. Klik Tambah Frame untuk melengkapinya.',
+      );
+      return;
+    }
+    setShareEvent(event);
   };
 
   return (
@@ -402,6 +423,16 @@ export default function EventsPage() {
                     </>
                   )}
                 </button>
+                <button
+                  onClick={() => handleShare(event)}
+                  aria-disabled={!canShare(event)}
+                  className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white border border-canvas-border text-text-main hover:bg-canvas-placeholder transition-colors text-sm font-medium ${
+                    canShare(event) ? '' : 'opacity-60'
+                  }`}
+                >
+                  <Share2 className="w-4 h-4" />
+                  Bagikan
+                </button>
               </div>
             </div>
           ))}
@@ -453,6 +484,19 @@ export default function EventsPage() {
         event={addFrameEvent}
         onClose={() => setAddFrameEvent(null)}
         onSuccess={() => setRefreshKey((prev) => !prev)}
+      />
+      <EditFrameModal
+        isOpen={editFrameEvent !== null}
+        event={editFrameEvent}
+        onClose={(hasChanges) => {
+          setEditFrameEvent(null);
+          if (hasChanges) setRefreshKey((prev) => !prev); 
+        }}
+      />
+      <ShareEventModal
+        isOpen={shareEvent !== null}
+        event={shareEvent}
+        onClose={() => setShareEvent(null)}
       />
     </DashboardLayout>
   );

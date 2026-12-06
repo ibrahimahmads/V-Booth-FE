@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { ImagePlus, Loader2, Plus, Trash2, X } from 'lucide-react';
-import { saveBatchFrame } from '@/services/frame.service';
+import { saveBatchFrame } from '@/services/frame/frame.service';
 import type { ApiErrorResponse } from '@/services/api';
 import type { EventResponse } from '@/types/event.types';
-import { errorAlert } from '@/utils/alert/alert';
+import { errorAlert, successAlert } from '@/utils/alert/alert';
 import type { FormFrameValue, FrameFormItem } from '@/types/frame.types';
 
 interface Props {
@@ -73,10 +73,15 @@ export default function AddFrameModal({ isOpen, event, onClose, onSuccess }: Pro
       });
       onSuccess();
       onClose();
+      successAlert("Berhasil menambahkan frame");
     } catch (error: unknown) {
       const err = error as ApiErrorResponse;
       errorAlert(err.response?.data?.message || 'Gagal menyimpan frame');
     }
+  };
+
+  const handleClose = () => {
+    if (!isSubmitting) onClose();
   };
 
   return (
@@ -110,7 +115,7 @@ export default function AddFrameModal({ isOpen, event, onClose, onSuccess }: Pro
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             disabled={isSubmitting}
             aria-label="Tutup"
             className="rounded-full p-1 text-text-muted hover:bg-canvas-placeholder"
@@ -223,7 +228,7 @@ export default function AddFrameModal({ isOpen, event, onClose, onSuccess }: Pro
         <div className="flex justify-end gap-2 border-t border-canvas-border px-5 py-4">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             disabled={isSubmitting}
             className="rounded-lg border border-canvas-border px-4 py-2 text-sm font-medium text-text-main hover:bg-canvas-placeholder"
           >

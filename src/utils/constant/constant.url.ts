@@ -1,0 +1,1 @@
+export const PUBLIC_BASE_URL = import.meta.env.VITE_PUBLIC_URL;

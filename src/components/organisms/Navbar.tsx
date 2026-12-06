@@ -23,7 +23,7 @@ export default function Navbar({ onLoginClick, onRegisterClick }: NavbarProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
           <a href="#" className="flex items-center gap-3 group shrink-0">
             <img src="/logo-vb.png" alt="V-Booth" className="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
-            <div className="hidden sm:block leading-none">
+            <div className="leading-none">
               <span className="block font-serif text-lg font-semibold text-text-main tracking-tight">V-Booth</span>
               <span className="block text-[10px] uppercase tracking-[0.22em] text-text-muted mt-0.5">
                 foto & buku tamu

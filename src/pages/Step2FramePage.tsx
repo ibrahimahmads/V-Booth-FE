@@ -4,7 +4,7 @@ import Konva from 'konva';
 import Step2FrameTemplate from '../components/templates/Step2FrameTemplate';
 import { type PhotoLayerItem } from '../components/organisms/KonvaFrameEditor';
 import type { FrameItem } from '../types/frame.types';
-import { getAllFrames } from '../services/frame.service';
+import { getAllFrames } from '../services/frame/frame.service';
 import { useGreetingFormStore } from '../stores/useGreetingStore';
 import { getStoredGreetingId } from '../utils/helper/storage';
 import { toast } from 'sonner';

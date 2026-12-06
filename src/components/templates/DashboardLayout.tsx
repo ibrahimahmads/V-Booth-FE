@@ -6,6 +6,7 @@ import { logout } from '../../services/auth.service';
 import type { ApiErrorResponse } from '../../services/api';
 import { errorAlert } from '../../utils/alert/alert';
 import ConfirmDialog from '../organisms/ConfirmDialog';
+import { frameCache } from '@/services/frame/frame.cache';
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -36,6 +37,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     try {
       await logout();
       reset();
+      frameCache.clear();
       navigate("/login", {replace:true});
     } catch (error:unknown) {
       const err = error as ApiErrorResponse;

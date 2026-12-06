@@ -1,10 +1,8 @@
-import type { EventResponse } from "./event.types";
-
 export interface FrameItem {
   id: string;
   nameTheme: string;
   overlayUrl: string;
-  event:EventResponse;
+  eventId:string;
 }
 
 export interface BatchFrameRequest{
@@ -12,9 +10,15 @@ export interface BatchFrameRequest{
   frames:FrameInput[];
 }
 
-interface FrameInput{
+export interface FrameInput{
   nameTheme:string;
   overlay:File;
+}
+
+export interface AddFrameRequest {
+  eventId: string;
+  nameTheme: string;
+  overlay: File;
 }
 
 export interface FormFrameValue{
