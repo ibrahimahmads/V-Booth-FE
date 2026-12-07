@@ -15,5 +15,11 @@ export interface ApiErrorResponse {
     data?: {
       message?: string;
     };
+    status?:number,
   };
+}
+
+export function getErrorMessage(error: unknown, fallback: string) {
+  const err = error as ApiErrorResponse;
+  return err.response?.data?.message || fallback;
 }

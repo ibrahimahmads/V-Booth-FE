@@ -7,6 +7,11 @@ export async function getAllGreetings(): Promise<GreetingResponse[]> {
   return res.data;
 }
 
+export async function getAllGreetingsByEventId(eventId:string): Promise<GreetingResponse[]> {
+  const res = await api.get<GreetingResponse[]>(`/greetings/event/${eventId}`);
+  return res.data;
+}
+
 // 2. Get Greeting By ID
 export async function getGreetingById(id: string): Promise<GreetingResponse> {
   const res = await api.get<GreetingResponse>(`/greetings/${id}`);

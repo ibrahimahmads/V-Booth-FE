@@ -113,8 +113,7 @@ export default function Step2FrameTemplate({
             </div>
           ) : (
             <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x">
-              {/* 💡 PASTIKAN frames ADALAH ARRAY SEBELUM DILAKUKAN .map() */}
-              {Array.isArray(frames) && frames.length > 0 ? (
+              {frames.length > 0 ? (
                 frames.map((frame) => {
                   const isSelected = selectedFrame?.id === frame.id;
                   return (
@@ -130,12 +129,12 @@ export default function Step2FrameTemplate({
                       <div className="w-full aspect-9/16 bg-canvas-placeholder rounded-lg overflow-hidden border border-canvas-border">
                         <img
                           src={frame.overlayUrl}
-                          alt={frame.name}
+                          alt={frame.nameTheme}
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <span className="text-[10px] truncate w-full text-center">
-                        {frame.name}
+                        {frame.nameTheme}
                       </span>
                     </button>
                   );

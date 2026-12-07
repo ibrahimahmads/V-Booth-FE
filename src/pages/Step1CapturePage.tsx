@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from 'react';
 import Webcam from 'react-webcam';
 import Step1CaptureTemplate from '../components/templates/Step1CaptureTemplate';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useGreetingFormStore } from '../stores/useGreetingStore';
 import type { AspectRatioType } from '../components/organisms/CameraFrameCanvas';
 import { toast } from 'sonner';
@@ -59,6 +59,7 @@ const captureAndCropImage = (
 export default function Step1CapturePage() {
   const navigate = useNavigate();
   const { setRawPhotos, setStep } = useGreetingFormStore();
+  const { slug } = useParams<{ slug: string }>();
   const [photos, setPhotos] = useState<string[]>([]);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   
@@ -109,7 +110,7 @@ export default function Step1CapturePage() {
     }
     setRawPhotos(photos);
     setStep(2);
-    navigate('/booth/step-2');
+    navigate(`/${slug}/booth/step-2`);
   };
 
   return (

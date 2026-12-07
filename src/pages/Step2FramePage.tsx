@@ -1,60 +1,62 @@
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import Konva from 'konva';
 import Step2FrameTemplate from '../components/templates/Step2FrameTemplate';
 import { type PhotoLayerItem } from '../components/organisms/KonvaFrameEditor';
-import type { FrameItem } from '../types/frame.types';
-import { getAllFrames } from '../services/frame/frame.service';
 import { useGreetingFormStore } from '../stores/useGreetingStore';
 import { getStoredGreetingId } from '../utils/helper/storage';
-import { toast } from 'sonner';
-
+import { useEventBySlug } from '@/hooks/useEventBySlug';
+import { useFramesByEvent } from '@/hooks/useFrameByEvent';
+import { isAxiosError } from 'axios';
+import { getErrorMessage } from '@/services/api';
+import { errorAlert, errorAlertWithTitle, successAlert } from '@/utils/alert/alert';
+import NotFoundPage from './NotFoundPage';
 
 export default function Step2FramePage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { slug } = useParams<{ slug: string }>();
+  const eventQuery = useEventBySlug(slug);
+  const event = eventQuery.data ?? null;
+  const frameQuery = useFramesByEvent(event?.id);
   const stageRef = useRef<Konva.Stage | null>(null);
 
   const { rawPhotos, setFramedPhoto, setStep } = useGreetingFormStore();
 
-  const [frames, setFrames] = useState<FrameItem[]>([]);
-  const [selectedFrame, setSelectedFrame] = useState<FrameItem | null>(null);
-  const [loading, setLoading] = useState(true);
+  const frames = frameQuery.data ?? [];
+  const loading = eventQuery.isLoading || frameQuery.isLoading;
+  const [selectedFrameId, setSelectedFrameId] = useState<string | null>(null);
+  const selectedFrame = frames.find((f) => f.id === selectedFrameId) ?? frames[0] ?? null;
+  const is404 = isAxiosError(eventQuery.error) && eventQuery.error.response?.status === 404;
+  const notFound = !slug || is404 || (eventQuery.isSuccess && !event);
 
   // Cek apakah user sedang dalam mode edit ucapan
   const searchParams = new URLSearchParams(location.search);
-  const isEditMode = searchParams.get('mode') === 'edit' || !!getStoredGreetingId();
+  const isEditMode = searchParams.get('mode') === 'edit' || !!getStoredGreetingId(slug??"");
 
   // State untuk mengelola foto-foto yang tempel di Canvas
   const [photoLayers, setPhotoLayers] = useState<PhotoLayerItem[]>([]);
   const [selectedPhotoId, setSelectedPhotoId] = useState<string | null>(null);
 
-  // Fetch Bingkai
-  useEffect(() => {
-    const fetchFrames = async () => {
-      try {
-        setLoading(true);
-        const data = await getAllFrames();
-        setFrames(data);
-        if (data.length > 0) setSelectedFrame(data[0]);
-      } catch (err) {
-        console.error('Gagal mengambil data bingkai:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchFrames();
-  }, []);
-
   useEffect(() => {
     if (rawPhotos.length === 0 && !isEditMode) {
-      toast.warning('Ambil Foto Terlebih Dahulu', {
-        description: 'Silakan ambil foto di Step 1 sebelum memilih bingkai.',
-      });
+      errorAlertWithTitle('Ambil Foto Terlebih Dahulu','Silakan ambil foto di Step 1 sebelum memilih bingkai.')
       setStep(1);
-      navigate('/booth/step-1', { replace: true });
+      navigate(`/${slug}/booth/step-1`, { replace: true });
     }
-  }, [rawPhotos, isEditMode, navigate, setStep]);
+  }, [rawPhotos, isEditMode, navigate, setStep, slug]);
+
+  useEffect(() => {
+    if (eventQuery.error && !is404) {
+      errorAlert(getErrorMessage(eventQuery.error, 'Gagal mengambil data acara'));
+    }
+  }, [eventQuery.error, is404]);
+
+  useEffect(() => {
+    if (frameQuery.error) {
+      errorAlert(getErrorMessage(frameQuery.error, 'Gagal mengambil data bingkai'));
+    }
+  }, [frameQuery.error]);
 
   // Handler Tambah Foto ke Canvas (Dengan Normalisasi Orientasi)
   const handleAddPhotoToCanvas = (url: string) => {
@@ -98,16 +100,12 @@ export default function Step2FramePage() {
 
   const handleNextStep = () => {
     if (photoLayers.length === 0) {
-      toast.warning('Bingkai Masih Kosong', {
-        description: 'Masukkan minimal 1 foto dari koleksi ke dalam bingkai.',
-      });
+      errorAlertWithTitle('Bingkai Masih Kosong','Masukkan minimal 1 foto dari koleksi ke dalam bingkai.')
       return;
     }
 
     if (!selectedFrame) {
-      toast.warning('Pilih Bingkai', {
-        description: 'Silakan pilih desain bingkai terlebih dahulu.',
-      });
+      errorAlertWithTitle('Pilih Bingkai','Silakan pilih desain bingkai terlebih dahulu.')
       return;
     }
 
@@ -131,11 +129,11 @@ export default function Step2FramePage() {
 
               // JIKA DALAM MODE EDIT: Langsung balik ke Halaman Edit Hub
               if (isEditMode) {
-                toast.success('Foto Berhasil Diperbarui!');
-                navigate('/booth/edit');
+                successAlert('Foto Berhasil Diperbarui!');
+                navigate(`/${slug}/booth/edit`);
               } else {
                 setStep(3);
-                navigate('/booth/step-3');
+                navigate(`/${slug}/booth/step-3`);
               }
             });
         }
@@ -145,8 +143,10 @@ export default function Step2FramePage() {
 
   const handleBackStep = () => {
     setStep(1);
-    navigate(isEditMode ? '/booth/step-1?mode=edit' : '/booth/step-1');
+    navigate(isEditMode ? `/${slug}/booth/step-1?mode=edit` : `/${slug}/booth/step-1`);
   };
+
+  if (notFound) return <NotFoundPage />;
 
   return (
     <Step2FrameTemplate
@@ -158,7 +158,7 @@ export default function Step2FramePage() {
       loading={loading}
       isEditMode={isEditMode}
       stageRef={stageRef}
-      onSelectFrame={(frame) => setSelectedFrame(frame)}
+      onSelectFrame={(frame) => setSelectedFrameId(frame.id)}
       onSelectPhotoLayer={(id) => setSelectedPhotoId(id)}
       onAddPhotoToCanvas={handleAddPhotoToCanvas}
       onUpdatePhotoLayer={handleUpdatePhotoLayer}

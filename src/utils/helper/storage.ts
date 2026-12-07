@@ -1,19 +1,12 @@
 import type { OrderState, OrderStatus } from "@/types/payment.types";
 
-const GREETING_ID_KEY = 'vbooth_guest_greeting_id';
 const ORDER_STATE = 'vbooth_active_checkout';
 
-export const getStoredGreetingId = (): string | null => {
-  return localStorage.getItem(GREETING_ID_KEY);
-};
+const key = (slug: string) => `greeting_id:${slug}`;
 
-export const setStoredGreetingId = (id: string): void => {
-  localStorage.setItem(GREETING_ID_KEY, id);
-};
-
-export const removeStoredGreetingId = (): void => {
-  localStorage.removeItem(GREETING_ID_KEY);
-};
+export const getStoredGreetingId = (slug: string) => localStorage.getItem(key(slug));
+export const setStoredGreetingId = (slug: string, id: string) => localStorage.setItem(key(slug), id);
+export const removeStoredGreetingId = (slug: string) => localStorage.removeItem(key(slug));
 
 export const setOrderState = (orderState:OrderState):void=>{
   sessionStorage.setItem(ORDER_STATE,JSON.stringify(orderState));

@@ -21,6 +21,7 @@ import EditEventModal from '@/components/organisms/EditEventModal';
 import AddFrameModal from '@/components/organisms/AddFrameModal';
 import EditFrameModal from '@/components/organisms/EditFrameModal';
 import ShareEventModal from '@/components/organisms/ShareEventModal';
+import { useNavigate } from 'react-router-dom';
 
 const PAGE_SIZE = 5;
 
@@ -48,6 +49,7 @@ const getDirectionLabels = (sortBy: SortBy): Record<Direction, string> =>
     : { ASC: 'Terlama dulu', DESC: 'Terbaru dulu' };
 
 export default function EventsPage() {
+  const navigate = useNavigate();
   const [events, setEvents] = useState<EventResponse[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [page, setPage] = useState<number>(1);
@@ -166,6 +168,7 @@ export default function EventsPage() {
       errorAlertWithTitle("Lengkapi data event terlebih dahulu","Galeri akan aktif setelah detail event anda isi. Klik Edit Detail untuk melengkapinya.");
       return;
     }
+    navigate(`/${slug}`)
   };
 
   const handleShare = (event: EventResponse) => {

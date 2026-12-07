@@ -17,10 +17,15 @@ export async function getAllMyEvents(param:QueryParams<EventSearch>={}): Promise
 
 export async function getMyDetailEvent(id:string):Promise<EventResponse>{
   const res = await api.get<EventResponse>(`/event/me/${id}`);
-  return res.data;
+  return res.data||null;
 }
 
 export async function updateEvent(id: string, payload: EventUpdateRequest): Promise<EventResponse> {
   const res = await api.put<EventResponse>(`/event/${id}`, payload);
+  return res.data;
+}
+
+export async function getEventBySlug(slug:string):Promise<EventResponse|null>{
+  const res = await api.get<EventResponse|null>(`/event/slug/${slug}`);
   return res.data;
 }

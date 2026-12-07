@@ -5,19 +5,35 @@ import BottomNav from '../molecules/BottomNav';
 import type { GreetingResponse } from '../../types/greeting.types';
 import GreetingDetailModal from '../organisms/GreetingDetailModel';
 import GalleryHeaderEventSkeleton from '../skeletons/GalleryHeaderEventSkeleton';
+import type { EventResponse } from '@/types/event.types';
 
 interface GalleryTemplateProps {
+  event: EventResponse | null;
   greetings: GreetingResponse[];
   loading: boolean;
   onNavigateToAdd: () => void;
 }
 
+const EVENT_LABEL: Record<string, string> = {
+  WEDDING: 'WEDDING MEMORIES OF',
+  BIRTHDAY: 'BIRTHDAY MEMORIES OF',
+  GRADUATION: 'GRADUATION MEMORIES OF',
+};
+
 export default function GalleryTemplate({
   greetings,
+  event,
   loading,
 }: GalleryTemplateProps) {
   const [selectedGreeting, setSelectedGreeting] = useState<GreetingResponse | null>(null);
   const isGreetingsArray = Array.isArray(greetings);
+  const label = EVENT_LABEL[event?.eventType ?? ""] ?? 'GALERI UCAPAN';
+
+  const formattedDate = event?.eventDate
+    ? new Date(event.eventDate).toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric',
+      }).toUpperCase()
+    : '';
 
   return (
     <div className="min-h-screen bg-canvas-bg text-text-main flex flex-col justify-between pb-24 font-sans antialiased">
@@ -27,13 +43,13 @@ export default function GalleryTemplate({
         <GalleryHeaderEventSkeleton/>
       ) : (
         <div className="text-center py-8 px-4 space-y-1.5 border-b border-canvas-border bg-white shadow-xs">
-          <span className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold">
-            WEDDING MEMORIES OF
+          <span className="text-md uppercase tracking-[0.24em] text-primary font-semibold">
+            {label}
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-text-main">
-            Rina & Farhan
+            {event?.eventName}
           </h2>
-          <p className="text-xs uppercase tracking-[0.18em] text-text-muted">16 AGUSTUS 2026</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-text-muted">{formattedDate}</p>
         </div>
       )}
 

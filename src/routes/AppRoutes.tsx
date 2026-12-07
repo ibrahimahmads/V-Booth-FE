@@ -48,15 +48,15 @@ export default function AppRoutes() {
       <Route path="/dashboard/payments" element={<PaymentsPage />} />
       <Route path="/dashboard/payment" element={<PaymentPage />} />
       <Route path="/dashboard/payment/success" element={<SuccessPaymentPage />} />
-      <Route path="/galery" element={<GalleryPage />} />
-      <Route path="/booth/step-1" element={<Step1CapturePage />} />
-      <Route path="/booth/step-2" element={<Step2FramePage />} />
-      <Route path="/booth/step-3" element={<Step3AudioPage />} />
-      <Route path="/booth/step-4" element={<Step4ReviewPage />} />
-      <Route path="/booth/edit" element={<EditGreetingPage />} />
-      <Route path="/greeting/:id" element={<GreetingDetailPage />} />
+      <Route path="/:slug" element={<GalleryPage />} />
+      <Route path="/:slug/booth/step-1" element={<Step1CapturePage />} />
+      <Route path="/:slug/booth/step-2" element={<Step2FramePage />} />
+      <Route path="/:slug/booth/step-3" element={<Step3AudioPage />} />
+      <Route path="/:slug/booth/step-4" element={<Step4ReviewPage />} />
+      <Route path="/:slug/booth/edit" element={<EditGreetingPage />} />
+      <Route path="/:slug/greeting/:id" element={<GreetingDetailPage />} />
 
-      <Route path="/booth/success" element={<SuccessPage />} />
+      <Route path="/:slug/booth/success" element={<SuccessPage />} />
 
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />

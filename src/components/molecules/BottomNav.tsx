@@ -1,35 +1,35 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { LayoutGrid, Plus, Pencil } from 'lucide-react';
 import { getStoredGreetingId } from '../../utils/helper/storage';
 import { useGreetingFormStore } from '../../stores/useGreetingStore';
 
-
 export default function BottomNav() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { slug } = useParams<{ slug: string }>();
   const [hasGreetingId, setHasGreetingId] = useState(false);
   const { resetForm } = useGreetingFormStore();
 
   useEffect(() => {
-    const id = getStoredGreetingId();
-    setHasGreetingId(!!id);
-  }, [location.pathname]);
+    if (!slug) return;
+    setHasGreetingId(!!getStoredGreetingId(slug));
+  }, [location.pathname, slug]);
 
-  const isGalleryActive = location.pathname === '/';
-  const isBoothActive = location.pathname.startsWith('/booth');
+  const isGalleryActive = location.pathname === `/${slug}`;
+  const isBoothActive = location.pathname.startsWith(`/${slug}/booth`);
 
   const handleActionClick = () => {
     if (hasGreetingId) {
-      navigate('/booth/edit');
+      navigate(`/${slug}/booth/edit`);
     } else {
-      navigate('/booth/step-1');
+      navigate(`/${slug}/booth/step-1`);
     }
   };
 
   const handleGalery = () => {
     resetForm();
-    navigate('/');
+    navigate(`/${slug}`);
   };
 
   return (
