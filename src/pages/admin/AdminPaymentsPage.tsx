@@ -29,13 +29,13 @@ export default function AdminPaymentsPage() {
         sortBy: 'createdAt',
         direction: 'DESC',
         search: {
-          orderNumber: searchText || undefined,
+          keyword: searchText || undefined,
           status: filterStatus || undefined,
         },
       });
-      setOrders(res.content);
+      setOrders(res.data);
       setTotalPages(res.totalPages);
-      setTotalElements(res.totalElements);
+      setTotalElements(res.totalElement);
     } catch {
       errorAlert('Gagal memuat data pembayaran');
     }

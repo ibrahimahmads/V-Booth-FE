@@ -47,7 +47,7 @@ export default function SuccessPaymentPage() {
   const benefits = [
     { icon: CalendarDays, label: 'Masa aktif acara', value: paket ? `${paket.eventActivePeriod} Hari` : '-' },
     { icon: Images, label: 'Masa aktif galeri', value: paket ? `${paket.galeryActivePeriod} Hari` : '-' },
-    { icon: Users, label: 'Kapasitas tamu', value: paket ? `${paket.maxGuest} Tamu` : '-' },
+    { icon: Users, label: 'Jumlah max ucapan', value: paket ? `${paket.maxGreetings} Ucapan` : '-' },
     { icon: Mic, label: 'Foto & pesan suara', value: paket?.isCanPhotoAndVoice ? 'Tersedia' : 'Tidak tersedia' },
     { icon: Link2, label: 'URL slug custom', value: paket?.isUrlSlug ? 'Tersedia' : 'Tidak tersedia' },
   ];

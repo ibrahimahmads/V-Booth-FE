@@ -79,7 +79,7 @@ export default function PackageDetailModal({ isOpen, paket, onClose }: PackageDe
             </div>
             <div className="flex justify-between items-center py-1 border-b border-canvas-border/50">
               <span className="text-text-muted">Kapasitas Tamu</span>
-              <span className="font-semibold text-text-main">{paket.maxGuest} Tamu</span>
+              <span className="font-semibold text-text-main">{paket.maxGreetings} Ucapan</span>
             </div>
             <div className="flex justify-between items-center py-1 border-b border-canvas-border/50">
               <span className="text-text-muted">Foto & Pesan Suara</span>

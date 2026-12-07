@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Pencil, ArrowLeft, Save, Loader2, Sparkles } from 'lucide-react';
 import Header from '../components/molecules/Header';
 import AudioPreviewCard from '../components/organisms/AudioPreviewCard';
@@ -12,7 +12,8 @@ import { toast } from 'sonner';
 
 export default function EditGreetingPage() {
   const navigate = useNavigate();
-  const greetingId = getStoredGreetingId();
+  const { slug } = useParams<{ slug: string }>();
+  const greetingId = getStoredGreetingId(slug ?? "");
 
   // State Store Form (Foto & Audio Baru jika user mengedit)
   const {

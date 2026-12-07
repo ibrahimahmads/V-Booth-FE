@@ -333,10 +333,10 @@ export default function PaymentPage() {
                   </div>
                 )}
 
-                {paket?.maxGuest && (
+                {paket?.maxGreetings && (
                   <div className="flex justify-between items-center py-1 text-xs text-text-muted">
-                    <span>Kapasitas Tamu</span>
-                    <span className="font-medium text-text-main">{paket.maxGuest} Tamu</span>
+                    <span>Jumlah Max Ucapan</span>
+                    <span className="font-medium text-text-main">{paket.maxGreetings} Ucapan</span>
                   </div>
                 )}
 

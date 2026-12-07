@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import Step4ReviewTemplate from '../components/templates/Step4ReviewTemplate';
 import { useGreetingFormStore } from '../stores/useGreetingStore'; 
 import { createGreeting } from '../services/greeting.service'; 
@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 
 export default function Step4ReviewPage() {
   const navigate = useNavigate();
+  const { slug } = useParams<{ slug: string }>();
   const {
     framedPhoto,
     recordedAudio,
@@ -47,8 +48,8 @@ export default function Step4ReviewPage() {
         audio: recordedAudio,
       });
 
-      if (response && response.id) {
-      setStoredGreetingId(response.id);
+      if (response && response.id && slug != undefined) {
+      setStoredGreetingId(slug,response.id);
     }
 
       navigate('/booth/success');

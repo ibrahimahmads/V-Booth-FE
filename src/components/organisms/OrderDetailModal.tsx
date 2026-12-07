@@ -155,9 +155,9 @@ export default function OrderDetailModal({
                         </span>
                       </div>
                       <div className="bg-white p-2.5 rounded-lg border border-canvas-border">
-                        <span className="text-text-muted block text-[11px]">Maksimal Tamu</span>
+                        <span className="text-text-muted block text-[11px]">Maksimal Ucapan</span>
                         <span className="font-bold text-text-main">
-                          {paket.maxGuest} Tamu
+                          {paket.maxGreetings} Ucapan
                         </span>
                       </div>
                       <div className="bg-white p-2.5 rounded-lg border border-canvas-border">
