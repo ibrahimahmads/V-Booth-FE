@@ -10,6 +10,7 @@ export interface GreetingResponse {
 
 // Payload Form untuk kirim Ucapan Baru (Multipart)
 export interface CreateGreetingPayload {
+  eventId:string;
   guestName: string;
   photo: File;
   audio: Blob;

@@ -9,6 +9,7 @@ import { useGreetingFormStore } from '../../stores/useGreetingStore';
 interface Step4ReviewTemplateProps {
   framedPhoto: File | null;
   recordedAudio: Blob | null;
+  uploadProgress:number;
   guestName: string;
   isSubmitting: boolean;
   onGuestNameChange: (name: string) => void;
@@ -19,6 +20,7 @@ interface Step4ReviewTemplateProps {
 export default function Step4ReviewTemplate({
   framedPhoto,
   recordedAudio,
+  uploadProgress,
   guestName,
   isSubmitting,
   onGuestNameChange,
@@ -75,7 +77,7 @@ export default function Step4ReviewTemplate({
             )}
 
             {/* Floating Badge "Preview Photo" */}
-            <div className="absolute top-3 left-3 bg-[#4648d4] text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">
+            <div className="absolute top-3 left-3 bg-primary text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">
               Preview Photo
             </div>
           </div>
@@ -115,27 +117,6 @@ export default function Step4ReviewTemplate({
             disabled={!guestName.trim() || isSubmitting}
           >
             kirim ucapan
-            {/* KONTEN OVERLAY SAAT SUBMITTING */}
-            {isSubmitting && (
-              <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex flex-col items-center justify-center p-6 text-white text-center">
-                <div className="bg-white rounded-3xl p-6 text-text-main max-w-xs w-full space-y-4 shadow-2xl flex flex-col items-center animate-in fade-in zoom-in-95">
-                  {/* Spinner Animasi */}
-                  <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-base text-text-main">Menyimpan Momen Anda</h3>
-                    <p className="text-xs text-text-muted">
-                      Sedang mengunggah foto & ucapan suara ke galeri...
-                    </p>
-                  </div>
-
-                  {/* Mini Tips agar Tamu Sabar */}
-                  <div className="text-[11px] text-text-muted bg-canvas-placeholder px-3 py-2 rounded-xl">
-                    Mohon jangan tutup halaman ini ya!
-                  </div>
-                </div>
-              </div>
-            )}
           </Button>
 
           {/* Tombol Kembali */}
@@ -150,6 +131,32 @@ export default function Step4ReviewTemplate({
           </Button>
         </div>
       </main>
+      {/* KONTEN OVERLAY SAAT SUBMITTING */}
+      {isSubmitting && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex flex-col items-center justify-center p-6 text-white text-center">
+          <div className="bg-white rounded-3xl p-6 text-text-main max-w-xs w-full space-y-4 shadow-2xl flex flex-col items-center animate-in fade-in zoom-in-95">
+            <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+
+            <div className="space-y-1">
+              <h3 className="font-bold text-base text-text-main">Menyimpan Momen Anda</h3>
+              <p className="text-xs text-text-muted">
+                Sedang mengunggah foto & ucapan suara ke galeri...
+              </p>
+            </div>
+
+            {/* Progress bar */}
+            <div className="w-full space-y-1.5">
+              <div className="w-full h-2 bg-canvas-placeholder rounded-full overflow-hidden">
+                <div className="h-full bg-primary rounded-full transition-all duration-300" style={{ width: `${uploadProgress}%` }}/></div>
+                <p className="text-[11px] font-semibold text-primary">{uploadProgress}%</p>
+              </div>
+
+              <div className="text-[11px] text-text-muted bg-canvas-placeholder px-3 py-2 rounded-xl">
+                Mohon jangan tutup halaman ini ya!
+              </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
