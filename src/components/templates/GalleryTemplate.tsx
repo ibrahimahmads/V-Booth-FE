@@ -3,7 +3,7 @@ import GreetingCard from '../organisms/GreetingCard';
 import Header from '../molecules/Header';
 import BottomNav from '../molecules/BottomNav';
 import type { GreetingResponse } from '../../types/greeting.types';
-import GreetingDetailModal from '../organisms/GreetingDetailModel';
+import GreetingDetailModal from '../organisms/GreetingDetailModal';
 import GalleryHeaderEventSkeleton from '../skeletons/GalleryHeaderEventSkeleton';
 import type { EventResponse } from '@/types/event.types';
 

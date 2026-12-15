@@ -45,7 +45,7 @@ export default function Step3AudioTemplate({
         {/* Tombol Kembali: Gunakan variant "ghost" */}
             <Button 
                 variant="ghost" 
-                className="text-primary font-semibold gap-2.5"
+                className="text-primary font-semibold gap-2.5 rounded-sm px-5 py-3.5"
                 icon={<ArrowLeft className="w-5 h-5" />} 
                 onClick={onBackStep}
             >
@@ -55,7 +55,7 @@ export default function Step3AudioTemplate({
             {/* Tombol Next Step: Gunakan variant "tertiary" */}
             <Button
                 variant="tertiary"
-                className="gap-2.5"
+                className="gap-2.5 rounded-sm px-5 py-3.5"
                 icon={<ArrowRight className="w-5 h-5" />}
                 onClick={onNextStep}
                 disabled={!hasRecording}

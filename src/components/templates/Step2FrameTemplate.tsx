@@ -148,13 +148,14 @@ export default function Step2FrameTemplate({
 
         {/* Navigation Action Footer */}
         <div className="flex justify-between items-center pt-2">
-          <Button variant="secondary" icon={<ArrowLeft className="w-4 h-4" />} onClick={onBackStep}>
+          <Button variant="secondary" icon={<ArrowLeft className="w-4 h-4" />} onClick={onBackStep} className='rounded-sm px-5 py-3.5'>
             Kembali
           </Button>
           <Button
             variant="tertiary"
             icon={<ArrowRight className="w-5 h-5" />}
             onClick={onNextStep}
+            className="rounded-sm px-5 py-3.5"
             disabled={loading || !selectedFrame || photoLayers.length === 0}
           >
             {isEditMode ? 'Simpan Foto' : 'Next Step (Audio)'}

@@ -101,6 +101,7 @@ export default function GreetingDetailModal({
               variant="primary"
               fullWidth
               onClick={handleDownload}
+              className='rounded-sm px-5 py-3.5'
               icon={<Download className="w-4 h-4" />}
             >
               Download Foto 
@@ -110,6 +111,7 @@ export default function GreetingDetailModal({
               variant="secondary"
               fullWidth
               onClick={handleShare}
+              className='rounded-sm px-5 py-3.5'
               icon={<Share2 className="w-4 h-4" />}
             >
               Bagikan

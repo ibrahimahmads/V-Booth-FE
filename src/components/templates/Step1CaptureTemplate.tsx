@@ -85,10 +85,9 @@ export default function Step1CaptureTemplate({
                 : onTakePhoto
             }
             disabled={isMaxPhotos && selectedIndex === null}
-            className={
-              isMaxPhotos && selectedIndex === null
-                ? 'opacity-50 cursor-not-allowed rounded-sm px-5 py-3.5'
-                : 'rounded-sm px-5 py-3.5'
+            className={`rounded-sm px-5 py-3.5 ${isMaxPhotos && selectedIndex === null
+                ? 'opacity-50 cursor-not-allowed'
+                : ''}`
             }
           >
             {selectedIndex !== null && !isMaxPhotos
