@@ -104,7 +104,7 @@ export default function Step1CaptureTemplate({
               icon={<Upload className="w-5 h-5" />}
               onClick={() => fileInputRef.current?.click()}
               disabled={isMaxPhotos}
-              className={isMaxPhotos ? 'opacity-50 cursor-not-allowed rounded-sm px-5 py-3.5' : 'rounded-sm px-5 py-3.5'}
+              className={`rounded-sm px-5 py-3.5 ${isMaxPhotos ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               Upload Galeri
             </Button>

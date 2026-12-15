@@ -21,9 +21,10 @@ export async function getGreetingById(id: string): Promise<GreetingResponse> {
 // 3. Create Greeting (Multipart Form Data)
 export async function createGreeting(payload: CreateGreetingPayload,onProgress?: (percent: number) => void): Promise<GreetingResponse> {
   const formData = new FormData();
+  formData.append("eventId", payload.eventId);
   formData.append("guestName", payload.guestName);
   formData.append("photo", payload.photo);
-  formData.append("audio", payload.audio);
+  formData.append("audio", payload.audio, 'greeting.webm');
 
   const res = await api.post<GreetingResponse>("/greetings", formData, {
     headers: {

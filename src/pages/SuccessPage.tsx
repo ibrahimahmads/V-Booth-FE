@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { CheckCircle2, Sparkles, Images } from 'lucide-react';
 import Header from '../components/molecules/Header';
 import Button from '../components/atoms/Button';
@@ -7,6 +7,7 @@ import { useGreetingFormStore } from '../stores/useGreetingStore';
 
 export default function SuccessPage() {
   const navigate = useNavigate();
+  const { slug } = useParams<{ slug: string }>();
   const { resetForm } = useGreetingFormStore();
 
   useEffect(() => {
@@ -14,7 +15,7 @@ export default function SuccessPage() {
   }, [resetForm]);
 
   const handleGoToGallery = () => {
-    navigate('/');
+    navigate(`/${slug}`, { replace : true });
   };
 
   return (
