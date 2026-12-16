@@ -1,20 +1,16 @@
-import { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { LayoutGrid, Plus, Pencil } from 'lucide-react';
-import { getStoredGreetingId } from '../../utils/helper/storage';
 import { useGreetingFormStore } from '../../stores/useGreetingStore';
+import { useMyGreetingId } from '@/hooks/useMyGreetingId';
 
 export default function BottomNav() {
   const navigate = useNavigate();
   const location = useLocation();
   const { slug } = useParams<{ slug: string }>();
-  const [hasGreetingId, setHasGreetingId] = useState(false);
   const { resetForm } = useGreetingFormStore();
+  const myGreetingId = useMyGreetingId(slug);
+  const hasGreetingId = !!myGreetingId;
 
-  useEffect(() => {
-    if (!slug) return;
-    setHasGreetingId(!!getStoredGreetingId(slug));
-  }, [location.pathname, slug]);
 
   const isGalleryActive = location.pathname === `/${slug}`;
   const isBoothActive = location.pathname.startsWith(`/${slug}/booth`);

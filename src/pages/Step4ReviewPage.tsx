@@ -11,6 +11,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ApiErrorResponse } from '@/services/api';
 import NotFoundPage from './NotFoundPage';
 import type { CreateGreetingPayload } from '@/types/greeting.types';
+import { isDemoSlug } from '@/utils/constant/constant-demo';
+import { useDemoStore } from '@/stores/useDemoStore';
 
 export default function Step4ReviewPage() {
   const navigate = useNavigate();
@@ -30,6 +32,8 @@ export default function Step4ReviewPage() {
 
   const is404 = isAxiosError(eventQuery.error) && eventQuery.error.response?.status === 404;
   const notFound = !slug || is404 || (eventQuery.isSuccess && !event);
+  const isDemo = isDemoSlug(slug);
+  const saveDemoGreeting = useDemoStore((s) => s.saveGreeting);
 
   const mutation = useMutation({
     mutationFn: (payload: CreateGreetingPayload) => createGreeting(payload, setProgress),
@@ -69,6 +73,12 @@ export default function Step4ReviewPage() {
     }
     if (!framedPhoto || !recordedAudio) return;
     if(event === null) return;
+
+    if (isDemo) {
+      saveDemoGreeting({ guestName: guestName.trim(), photo: framedPhoto, audio: recordedAudio });
+      navigate(`/${slug}/booth/success`);
+      return;
+    }
 
     mutation.mutate({
       eventId: event.id,

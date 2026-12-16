@@ -7,12 +7,18 @@ import { useGreetingsByEvent } from '@/hooks/useGreetingByEvent';
 import { isAxiosError } from 'axios';
 import { useEffect } from 'react';
 import { getErrorMessage } from '@/services/api';
+import { useDemoStore } from '@/stores/useDemoStore';
+import { isDemoSlug } from '@/utils/constant/constant-demo';
 
 export default function GalleryPage() {
   const { slug } = useParams<{ slug: string }>();
   const eventQuery = useEventBySlug(slug);
   const event = eventQuery.data ?? null;
   const greetingsQuery = useGreetingsByEvent(event?.id);
+  const demoGreeting = useDemoStore((s) => s.myGreeting);
+  const serverGreetings = greetingsQuery.data ?? [];
+  const greetings = isDemoSlug(slug) && demoGreeting ? [demoGreeting, ...serverGreetings] : serverGreetings;
+
   
   const is404 = isAxiosError(eventQuery.error) && eventQuery.error.response?.status === 404;
   const notFound = !slug || is404 || (eventQuery.isSuccess && !event);
@@ -28,19 +34,12 @@ export default function GalleryPage() {
       errorAlert(getErrorMessage(greetingsQuery.error, 'Gagal ambil data galeri'));
     }
   }, [greetingsQuery.error]);
-  console.log({
-  slug,
-  status: eventQuery.status,
-  data: eventQuery.data,
-  error: eventQuery.error,
-  notFound,
-});
 
   if(notFound) return <NotFoundPage/>
 
   return (
     <GalleryTemplate
-      greetings={greetingsQuery.data ?? []}
+      greetings={greetings}
       event={event}
       loading={eventQuery.isLoading || greetingsQuery.isLoading}
       onNavigateToAdd={() => {}}

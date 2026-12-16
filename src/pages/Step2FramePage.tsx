@@ -4,13 +4,13 @@ import Konva from 'konva';
 import Step2FrameTemplate from '../components/templates/Step2FrameTemplate';
 import { type PhotoLayerItem } from '../components/organisms/KonvaFrameEditor';
 import { useGreetingFormStore } from '../stores/useGreetingStore';
-import { getStoredGreetingId } from '../utils/helper/storage';
 import { useEventBySlug } from '@/hooks/useEventBySlug';
 import { useFramesByEvent } from '@/hooks/useFrameByEvent';
 import { isAxiosError } from 'axios';
 import { getErrorMessage } from '@/services/api';
 import { errorAlert, errorAlertWithTitle, successAlert } from '@/utils/alert/alert';
 import NotFoundPage from './NotFoundPage';
+import { useMyGreetingId } from '@/hooks/useMyGreetingId';
 
 export default function Step2FramePage() {
   const navigate = useNavigate();
@@ -32,7 +32,8 @@ export default function Step2FramePage() {
 
   // Cek apakah user sedang dalam mode edit ucapan
   const searchParams = new URLSearchParams(location.search);
-  const isEditMode = searchParams.get('mode') === 'edit' || !!getStoredGreetingId(slug??"");
+  const myGreetingId = useMyGreetingId(slug);
+  const isEditMode = searchParams.get('mode') === 'edit' || !!myGreetingId;
 
   // State untuk mengelola foto-foto yang tempel di Canvas
   const [photoLayers, setPhotoLayers] = useState<PhotoLayerItem[]>([]);

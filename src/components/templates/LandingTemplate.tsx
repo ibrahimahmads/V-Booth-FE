@@ -23,6 +23,7 @@ import { errorAlertWithTitle } from "@/utils/alert/alert";
 import { useEffect } from "react";
 import { getAllPaket } from "@/services/paket.service";
 import LandingPageSkeleton from "../skeletons/LandingPageSkeleton";
+import { DEMO_SLUG } from "@/utils/constant/constant-demo";
 
 /**
  * ponytail: katalog paket masih placeholder.
@@ -108,7 +109,7 @@ export default function LandingTemplate() {
               <Button
                 variant="secondary"
                 className="rounded-sm px-6 py-4 border-canvas-border hover:border-primary/50"
-                onClick={() => navigate("/demo")}
+                onClick={() => navigate(`/${DEMO_SLUG}`)}
                 icon={<Play size={15} className="text-primary" />}
               >
                 Demo V-Booth
@@ -446,8 +447,8 @@ export default function LandingTemplate() {
             <button onClick={() => navigate("/register")} className="hover:text-white transition-colors">
               Daftar
             </button>
-            <button onClick={() => navigate("/galery")} className="hover:text-white transition-colors">
-              Galeri Tamu
+            <button onClick={() => navigate(`/${DEMO_SLUG}`)} className="hover:text-white transition-colors">
+              Galeri Demo
             </button>
           </div>
         </div>

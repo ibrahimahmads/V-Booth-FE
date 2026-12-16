@@ -6,19 +6,25 @@ import AudioPreviewCard from '../components/organisms/AudioPreviewCard';
 import Button from '../components/atoms/Button';
 import BottomNav from '../components/molecules/BottomNav';
 import { useGreetingFormStore } from '../stores/useGreetingStore';
-import { getStoredGreetingId, removeStoredGreetingId } from '../utils/helper/storage';
+import { removeStoredGreetingId } from '../utils/helper/storage';
 import { updateGreeting } from '../services/greeting.service';
 import type { ApiErrorResponse } from '@/services/api';
 import { errorAlertWithTitle } from '@/utils/alert/alert';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useGreetingById } from '@/hooks/useGreetingById';
 import { isAxiosError } from 'axios';
+import { isDemoSlug } from '@/utils/constant/constant-demo';
+import { useMyGreetingId } from '@/hooks/useMyGreetingId';
+import { useDemoStore } from '@/stores/useDemoStore';
 
 export default function EditGreetingPage() {
   const navigate = useNavigate();
   const { slug } = useParams<{ slug: string }>();
   const queryClient = useQueryClient();
-  const greetingId = getStoredGreetingId(slug ?? "");
+  const isDemo = isDemoSlug(slug);
+  const greetingId = useMyGreetingId(slug);
+  const demoGreeting = useDemoStore((s) => s.myGreeting);
+  const updateDemoGreeting = useDemoStore((s) => s.updateGreeting);
 
   // State Store Form (Foto & Audio Baru jika user mengedit)
   const {
@@ -29,8 +35,8 @@ export default function EditGreetingPage() {
     resetForm,
   } = useGreetingFormStore();
 
-  const greetingQuery = useGreetingById(greetingId);
-  const initialData = greetingQuery.data ?? null;
+  const greetingQuery = useGreetingById(isDemo ? null : greetingId);
+  const initialData = isDemo ? demoGreeting : greetingQuery.data ?? null;
 
   // State Form Edit Lokal
   const [guestNameInput, setGuestNameInput] = useState<string | null>(null);
@@ -117,6 +123,16 @@ export default function EditGreetingPage() {
       return;
     }
     if (!greetingId) return;
+    if (isDemo) {
+      updateDemoGreeting({
+        guestName: guestName.trim(),
+        photo: framedPhoto || undefined,
+        audio: recordedAudio || undefined,
+      });
+      resetForm();
+      navigate(`/${slug}/booth/success`);
+      return;
+    }
 
     mutation.mutate({
       guestName: guestName.trim(),

@@ -11,7 +11,6 @@ import GreetingDetailPage from '../pages/GreetingDetailPage';
 import LandingPage from '../pages/LandingPage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
-import PlaceholderPage from '../pages/PlaceholderPage';
 import DashboardPage from '../pages/dashboard/DashboardPage';
 import EventsPage from '../pages/dashboard/EventsPage';
 import PackagesPage from '../pages/dashboard/PackagesPage';
@@ -60,15 +59,6 @@ export default function AppRoutes() {
 
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
-      <Route
-        path="/demo"
-        element={
-          <PlaceholderPage
-            title="Demo V-Booth"
-            note="Simulasi pengalaman tamu akan segera hadir. Saat ini kamu bisa mencoba alur tamu dari halaman beranda."
-          />
-        }
-      />
 
       {/* Admin Routes */}
       <Route path="/admin/login" element={<AdminLoginPage />} />

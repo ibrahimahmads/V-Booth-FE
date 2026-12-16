@@ -46,7 +46,7 @@ export async function updateGreeting(id: string, payload: UpdateGreetingPayload)
   const formData = new FormData();
   if (payload.guestName) formData.append("guestName", payload.guestName);
   if (payload.photo) formData.append("photo", payload.photo);
-  if (payload.audio) formData.append("audio", payload.audio);
+  if (payload.audio) formData.append("audio", payload.audio,"greeting.webm");
 
   const res = await api.put<GreetingResponse>(`/greetings/${id}`, formData, {
     headers: {
